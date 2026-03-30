@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-beige: #F8F5F2;
-  --color-sage: #84A98C;
-  --color-sage-dark: #2F3E33;
-  --color-offwhite: #FBFAF9;
-  --color-ink: #121212;
-  --color-accent: #C4A484; /* Muted gold/bronze */
+  --color-beige: #FFF1F2; /* Light Rose */
+  --color-sage: #FCE7F3; /* Delicate Soft Pink */
+  --color-sage-dark: #334155; /* Muted Slate/Navy */
+  --color-offwhite: #FFF0F3; /* Noticeable Light Pink Background */
+  --color-ink: #0F172A; /* Deep Navy Ink */
+  --color-accent: #FEE2E2; /* Soft Warm Pink */
 
   --font-serif: "Playfair Display", serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-arabic: "Noto Sans Arabic", sans-serif;
 }
 
 @layer base {
@@ -46,4 +47,4 @@
   }
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
