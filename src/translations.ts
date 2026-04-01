@@ -93,6 +93,21 @@ export const translations = {
           name: "Meriem K.",
           text: "Le cercle de femmes est une expérience mystique. Un espace de sécurité absolue pour se libérer et grandir ensemble."
         }
+      ],
+      videoTitle: "Témoignages Vidéo",
+      videos: [
+        {
+          name: "Fatima Z.",
+          role: "Libération Émotionnelle",
+          thumbnail: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800",
+          videoUrl: "https://www.youtube.com/embed/EE4yF_VP1eA" // Placeholder
+        },
+        {
+          name: "Khadija L.",
+          role: "Soin Énergétique",
+          thumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=800",
+          videoUrl: "https://www.youtube.com/embed/EE4yF_VP1eA" // Placeholder
+        }
       ]
     },
     credibility: [
@@ -213,6 +228,21 @@ export const translations = {
         {
           name: "مريم ك.",
           text: "حلقة النساء تجربة روحانية. مساحة من الأمان المطلق للتحرر والنمو معاً."
+        }
+      ],
+      videoTitle: "شهادات فيديو",
+      videos: [
+        {
+          name: "فاطمة الزهراء",
+          role: "تحرر عاطفي",
+          thumbnail: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800",
+          videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        },
+        {
+          name: "خديجة ل.",
+          role: "علاج طاقي",
+          thumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=800",
+          videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
         }
       ]
     },

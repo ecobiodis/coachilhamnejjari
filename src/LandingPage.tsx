@@ -16,7 +16,8 @@ import {
   Clock,
   ChevronRight,
   ArrowDown,
-  Globe
+  Globe,
+  Play
 } from 'lucide-react';
 import { translations } from './translations';
 
@@ -438,6 +439,7 @@ const Process = ({ t }: { t: any }) => {
 };
 
 const Testimonials = ({ t }: { t: any }) => {
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const splitTitle = t.testimonials.title.split(t.testimonials.highlight);
 
   return (
@@ -451,7 +453,7 @@ const Testimonials = ({ t }: { t: any }) => {
           </h2>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-12 mb-32">
           {t.testimonials.reviews.map((review: any, idx: number) => (
             <motion.div 
               key={idx}
@@ -473,7 +475,84 @@ const Testimonials = ({ t }: { t: any }) => {
             </motion.div>
           ))}
         </div>
+
+        {/* Video Testimonials Section */}
+        <div className="mt-32">
+          <div className="flex items-center gap-6 mb-16">
+            <h3 className="text-3xl md:text-5xl font-serif tracking-tighter">{t.testimonials.videoTitle}</h3>
+            <div className="flex-1 h-px bg-beige" />
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-12">
+            {t.testimonials.videos.map((video: any, idx: number) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.2 }}
+                className="group relative aspect-video rounded-[3rem] overflow-hidden cursor-pointer shadow-xl"
+                onClick={() => setActiveVideo(video.videoUrl)}
+              >
+                <img 
+                  src={video.thumbnail} 
+                  alt={video.name}
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-ink/30 group-hover:bg-ink/10 transition-colors duration-500" />
+                
+                {/* Play Button Overlay */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-500">
+                    <Play size={32} fill="currentColor" />
+                  </div>
+                </div>
+
+                {/* Info Overlay */}
+                <div className="absolute bottom-8 left-8 right-8 text-white">
+                  <p className="text-xl font-serif mb-1">{video.name}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-60">{video.role}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {/* Video Modal */}
+      <AnimatePresence>
+        {activeVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-ink/95 backdrop-blur-xl"
+            onClick={() => setActiveVideo(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative w-full max-w-5xl aspect-video bg-black rounded-[2rem] overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button 
+                onClick={() => setActiveVideo(null)}
+                className="absolute top-6 right-6 z-10 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/20 transition-colors"
+              >
+                <X size={24} />
+              </button>
+              <iframe
+                src={`${activeVideo}?autoplay=1`}
+                className="w-full h-full"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
