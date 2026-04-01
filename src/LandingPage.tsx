@@ -21,6 +21,17 @@ import {
 } from 'lucide-react';
 import { translations } from './translations';
 
+// --- Helpers ---
+
+const trackWhatsAppClick = () => {
+  if (typeof window !== 'undefined' && (window as any).fbq) {
+    (window as any).fbq('track', 'Contact', {
+      content_name: 'WhatsApp Click',
+      content_category: 'Lead Generation'
+    });
+  }
+};
+
 // --- Components ---
 
 const Navbar = ({ lang, setLang, t }: { lang: string, setLang: (l: string) => void, t: any }) => {
@@ -76,6 +87,7 @@ const Navbar = ({ lang, setLang, t }: { lang: string, setLang: (l: string) => vo
 
           <a 
             href="https://wa.me/212600000000" 
+            onClick={trackWhatsAppClick}
             className="bg-sage-dark text-white px-8 py-4 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-ink transition-all duration-500 shadow-xl shadow-sage/20"
           >
             {t.nav.book}
@@ -120,6 +132,10 @@ const Navbar = ({ lang, setLang, t }: { lang: string, setLang: (l: string) => vo
               ))}
               <a 
                 href="https://wa.me/212600000000" 
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  trackWhatsAppClick();
+                }}
                 className="bg-sage-dark text-white py-5 rounded-full text-center font-bold uppercase tracking-[0.2em] text-xs"
               >
                 {t.nav.whatsapp}
@@ -177,6 +193,7 @@ const Hero = ({ t }: { t: any }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               href="https://wa.me/212600000000"
+              onClick={trackWhatsAppClick}
               className="w-full sm:w-auto px-12 py-6 bg-gradient-to-r from-sage-dark to-ink text-white rounded-full text-xs font-bold uppercase tracking-[0.2em] hover:shadow-sage/40 transition-all duration-500 shadow-2xl shadow-sage/30"
             >
               {t.hero.bookBtn}
@@ -381,7 +398,11 @@ const Services = ({ t }: { t: any }) => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="absolute bottom-8 left-8 right-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <a href="https://wa.me/212600000000" className="w-full bg-white text-ink py-4 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2">
+                  <a 
+                    href="https://wa.me/212600000000" 
+                    onClick={trackWhatsAppClick}
+                    className="w-full bg-white text-ink py-4 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2"
+                  >
                     {t.services.book} <ArrowRight size={14} className="rtl:rotate-180" />
                   </a>
                 </div>
@@ -612,6 +633,7 @@ const FinalCTA = ({ t }: { t: any }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               href="https://wa.me/212600000000" 
+              onClick={trackWhatsAppClick}
               className="bg-white text-sage-dark px-14 py-7 rounded-full font-bold text-xs uppercase tracking-[0.2em] hover:bg-beige transition-all flex items-center justify-center gap-4 shadow-2xl"
             >
               <MessageCircle size={20} />
@@ -700,6 +722,7 @@ const StickyWhatsApp = ({ t }: { t: any }) => {
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 3, type: 'spring' }}
       href="https://wa.me/212600000000" 
+      onClick={trackWhatsAppClick}
       className="fixed bottom-10 ltr:right-10 rtl:left-10 z-50 bg-gradient-to-r from-sage to-accent text-sage-dark p-5 rounded-full shadow-2xl hover:scale-110 transition-all duration-500 flex items-center gap-4 group"
     >
       <MessageCircle size={24} />

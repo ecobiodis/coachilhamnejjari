@@ -3,9 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <title>Ilham Nejjari - Thérapeute Énergétique</title>
+    <meta name="description" content="Libérez votre lumière intérieure avec Ilham Nejjari, thérapeute énergétique à Casablanca. Soins holistiques, Reiki, EFT et accompagnement bienveillant." />
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ilhamnejjari.ma/" />
+    <meta property="og:title" content="Ilham Nejjari - Thérapeute Énergétique" />
+    <meta property="og:description" content="Libérez votre lumière intérieure avec Ilham Nejjari, thérapeute énergétique à Casablanca. Soins holistiques, Reiki, EFT et accompagnement bienveillant." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1200" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://ilhamnejjari.ma/" />
+    <meta property="twitter:title" content="Ilham Nejjari - Thérapeute Énergétique" />
+    <meta property="twitter:description" content="Libérez votre lumière intérieure avec Ilham Nejjari, thérapeute énergétique à Casablanca. Soins holistiques, Reiki, EFT et accompagnement bienveillant." />
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1200" />
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1234567890'); // REMPLACEZ PAR VOTRE ID PIXEL ICI
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
   </head>
   <body>
+    <noscript>
+      <img height="1" width="1" style="display:none" 
+           src="https://www.facebook.com/tr?id=1234567890&ev=PageView&noscript=1"/>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
